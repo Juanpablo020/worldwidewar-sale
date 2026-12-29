@@ -52,6 +52,7 @@
   <h2>Reageren</h2>
   <form id="form" method="POST" novalidate>
     <input type="hidden" name="_subject" id="subject" value="Domein-aanvraag">
+    <input type="hidden" name="_replyto" id="replyto" value="">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_next" id="next" value="">
@@ -111,7 +112,10 @@
   }
 
   var form = document.getElementById("form");
-  form.setAttribute("action", "https://formsubmit.co/buskerjeanpaul@gmail.com");
+  form.setAttribute("action", "https://formsubmit.co/ff480329f49d6632ca59b56ac29bc44d");
+  form.addEventListener("submit", function(){
+    document.getElementById("replyto").value = document.getElementById("email").value;
+  });
 })();
 </script>
 </body>
