@@ -50,26 +50,23 @@
   <hr>
 
   <h2>Reageren</h2>
-  <form id="form" method="POST" novalidate>
-    <input type="hidden" name="_subject" id="subject" value="Domein-aanvraag">
-    <input type="hidden" name="_replyto" id="replyto" value="">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" id="next" value="">
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+  <form id="form" method="POST" target="gf" novalidate
+        action="https://docs.google.com/forms/d/e/1FAIpQLSdw_W0Pz2HUw57ivesoXNUiXCacC8iCse4m3pnAd1rsk0MG-g/formResponse">
+    <input type="hidden" name="entry.1568798477" id="domeinveld" value="">
 
     <label for="naam">Naam</label>
-    <input id="naam" type="text" name="name" autocomplete="name" required>
+    <input id="naam" type="text" name="entry.1495734032" autocomplete="name" required>
 
     <label for="email">E-mailadres</label>
-    <input id="email" type="email" name="email" autocomplete="email" required>
+    <input id="email" type="email" name="entry.1842112385" autocomplete="email" required>
 
     <label for="bericht">Je bericht of bod</label>
-    <textarea id="bericht" name="message" required></textarea>
+    <textarea id="bericht" name="entry.1771964759" required></textarea>
 
     <button type="submit">Verstuur</button>
     <p class="fine">Je gegevens worden alleen gebruikt om op je bericht te antwoorden.</p>
   </form>
+  <iframe name="gf" id="gf" title="verzenden" style="display:none"></iframe>
 
   <hr>
 
@@ -102,19 +99,19 @@
   document.getElementById("domain").textContent = host;
   document.getElementById("price").textContent = d.price;
   document.getElementById("sub").textContent = d.sub;
-  document.getElementById("subject").value = "Domein-aanvraag: " + host;
-  document.getElementById("next").value = "https://" + host + "/?verzonden=1";
   document.getElementById("footer").textContent = host + " \u00B7 particulier aanbod";
 
-  if (/[?&]verzonden=1/.test(location.search)) {
-    document.getElementById("form").hidden = true;
-    document.getElementById("done").hidden = false;
-  }
+  document.getElementById("domeinveld").value = host;
 
   var form = document.getElementById("form");
-  form.setAttribute("action", "https://formsubmit.co/ff480329f49d6632ca59b56ac29bc44d");
-  form.addEventListener("submit", function(){
-    document.getElementById("replyto").value = document.getElementById("email").value;
+  form.addEventListener("submit", function(ev){
+    if (!form.checkValidity()) { return; }
+    ev.preventDefault();
+    var data = new FormData(form);
+    fetch(form.action, { method: "POST", body: data, mode: "no-cors" }).catch(function(){});
+    form.hidden = true;
+    document.getElementById("done").hidden = false;
+    document.getElementById("done").scrollIntoView({block:"center"});
   });
 })();
 </script>
