@@ -46,25 +46,9 @@
   <hr>
 
   <h2>Reageren</h2>
-  <form id="form" method="POST"
-        action="https://docs.google.com/forms/d/e/1FAIpQLSdw_W0Pz2HUw57ivesoXNUiXCacC8iCse4m3pnAd1rsk0MG-g/formResponse">
-    <input type="hidden" name="entry.1568798477" id="domeinveld" value="">
-    <input type="hidden" name="fvv" value="1">
-    <input type="hidden" name="pageHistory" value="0">
-    <input type="hidden" name="fbzx" value="8428398882573412934">
-
-    <label for="naam">Naam</label>
-    <input id="naam" type="text" name="entry.1495734032" autocomplete="name" required>
-
-    <label for="email">E-mailadres</label>
-    <input id="email" type="email" name="entry.1842112385" autocomplete="email" required>
-
-    <label for="bericht">Je bericht of bod</label>
-    <textarea id="bericht" name="entry.1771964759" required></textarea>
-
-    <button type="submit">Verstuur</button>
-    <p class="fine">Je gegevens worden alleen gebruikt om op je bericht te antwoorden.</p>
-  </form>
+  <iframe id="gf" title="Aanvraagformulier" src="about:blank" loading="lazy"
+          style="width:100%;height:900px;border:0;display:block"></iframe>
+  <p class="fine">Je gegevens worden alleen gebruikt om op je bericht te antwoorden.</p>
   <hr>
 
   <p>Deze naam is direct van de eigenaar te koop, zonder tussenpersoon. Overname gebeurt via een registrar-transfer; de betaling spreken we samen af.</p>
@@ -98,13 +82,9 @@
   document.getElementById("sub").textContent = d.sub;
   document.getElementById("footer").textContent = host + " \u00B7 particulier aanbod";
 
-  document.getElementById("domeinveld").value = host;
-
-  var form = document.getElementById("form");
-  form.addEventListener("submit", function(){
-    var btn = form.querySelector('button[type="submit"]');
-    if (btn) { btn.disabled = true; btn.textContent = "Versturen\u2026"; }
-  });
+  document.getElementById("gf").src =
+    "https://docs.google.com/forms/d/e/1FAIpQLSdw_W0Pz2HUw57ivesoXNUiXCacC8iCse4m3pnAd1rsk0MG-g/viewform?embedded=true&entry.1568798477="
+    + encodeURIComponent(host);
 })();
 </script>
 </body>
